@@ -12,7 +12,7 @@ Spring Boot 애플리케이션에 의도적으로 CPU 부하를 발생시키고,
 6. Datadog 로그 수집 및 Composite Monitor 구성
 
 > [!WARNING]
-> `/cpu`는 인증 없이 큰 CPU 연산을 실행합니다. 현재 Service도 인터넷 공개형 LoadBalancer이므로 학습·검증 환경에서만 사용하세요. 운영 환경에서는 인증, 접근 IP 제한, Rate Limit 및 비용 제한을 반드시 추가해야 합니다.
+> `/cpu`는 인증 없이 큰 CPU 연산을 실행합니다. 현재 Service도 인터넷 공개형 LoadBalancer이므로 학습·검증 환경에서만 사용하세요. 운영 환경에서는 인증, 접근 IP 제한, Rate Limit 및 비용 제한을 반드시 추가해야 합니다. 또한, 현재 loadtest-demo에 대한 로드밸런서는 삭제한 상태이며, 관리자가 필요시 kubectl apply -f kubernetes/service.yaml로 복구하겠습니다.
 
 ## 목차
 
