@@ -1,0 +1,37 @@
+apiVersion: apps/v1
+kind: Deployment
+
+metadata:
+  name: loadtest-demo
+
+spec:
+  replicas: 1
+
+  selector:
+    matchLabels:
+      app: loadtest-demo
+
+  template:
+    metadata:
+      labels:
+        app: loadtest-demo
+
+    spec:
+      containers:
+        - name: loadtest-demo
+
+          image: 696155685006.dkr.ecr.ap-northeast-2.amazonaws.com/loadtest-demo:v2.2
+
+          imagePullPolicy: Always
+
+          ports:
+            - containerPort: 8080
+
+          resources:
+            requests:
+              cpu: "200m"
+              memory: "256Mi"
+
+            limits:
+              cpu: "500m"
+              memory: "512Mi"
