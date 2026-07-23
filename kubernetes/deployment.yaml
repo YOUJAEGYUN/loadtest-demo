@@ -15,17 +15,51 @@ spec:
     metadata:
       labels:
         app: loadtest-demo
+      annotations:
+        ad.datadoghq.com/loadtest-demo.logs: '[{"source":"java","service":"loadtest-demo"}]'
 
     spec:
       containers:
         - name: loadtest-demo
 
-          image: 696155685006.dkr.ecr.ap-northeast-2.amazonaws.com/loadtest-demo:v2.2
+          image: 696155685006.dkr.ecr.ap-northeast-2.amazonaws.com/loadtest-demo:v3.2
 
           imagePullPolicy: Always
 
           ports:
             - containerPort: 8080
+
+          env:
+            - name: POD_NAME
+              valueFrom:
+                fieldRef:
+                  fieldPath: metadata.name
+            - name: POD_NAMESPACE
+              valueFrom:
+                fieldRef:
+                  fieldPath: metadata.namespace
+            - name: KUBE_NODE_NAME
+              valueFrom:
+                fieldRef:
+                  fieldPath: spec.nodeName
+            - name: KUBE_CLUSTER_NAME
+              value: test-eks
+            - name: KUBE_DEPLOYMENT
+              value: loadtest-demo
+
+          readinessProbe:
+            httpGet:
+              path: /actuator/health
+              port: 8080
+            initialDelaySeconds: 10
+            periodSeconds: 10
+
+          livenessProbe:
+            httpGet:
+              path: /actuator/health/liveness
+              port: 8080
+            initialDelaySeconds: 20
+            periodSeconds: 15
 
           resources:
             requests:

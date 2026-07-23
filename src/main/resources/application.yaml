@@ -4,7 +4,32 @@ spring:
   main:
     banner-mode: "off"
 
+monitoring:
+  allowed-test-types:
+    - demo
+    - basic
+    - associate
+    - junior
+    - future
+    - professional
+    - sample
+  identity:
+    cluster: ${KUBE_CLUSTER_NAME:unknown}
+    namespace: ${POD_NAMESPACE:unknown}
+    deployment: ${KUBE_DEPLOYMENT:loadtest-demo}
+    pod-name: ${POD_NAME:${HOSTNAME:unknown}}
+    kube-node: ${KUBE_NODE_NAME:unknown}
+    host: ${DD_HOSTNAME:${KUBE_NODE_NAME:unknown}}
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+
 logging:
+  pattern:
+    console: "%msg%n"
   level:
     root: WARN
     com.example.loadtest_demo: INFO
